@@ -49,7 +49,7 @@ export default function RecordingSnackbar() {
           View recordings
         </button>
       </div>
-      <button
+      <button data-novus-id="global-dismiss-recording-notice"
         type="button"
         aria-label="Dismiss"
         onClick={clearNotice}

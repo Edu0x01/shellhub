@@ -55,7 +55,7 @@ export default function LoginNotices({
           {landing.via === "provider" && (
             <>
               {" "}
-              <button
+              <button data-novus-id="sign-in-switch-to-another-provider-account-from-link-notice"
                 type="button"
                 className="underline underline-offset-2"
                 onClick={leaveForAnotherAccount}

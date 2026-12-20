@@ -54,7 +54,7 @@ function SSHAccessCell({
   const held = identities.length;
 
   return (
-    <button
+    <button data-novus-id="team-manage-api-key-ssh-access"
       type="button"
       onClick={onManage}
       aria-label={`Manage SSH access for ${name}`}

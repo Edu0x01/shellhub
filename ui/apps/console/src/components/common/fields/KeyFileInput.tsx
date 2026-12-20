@@ -83,7 +83,7 @@ export default function KeyFileInput({
         adornment={
           !disabled ? (
             <div className="flex gap-1 ml-auto">
-              <button
+              <button data-novus-id="global-switch-key-input-to-file-upload"
                 type="button"
                 onClick={() => setInputMode("file")}
                 className={cn(
@@ -95,7 +95,7 @@ export default function KeyFileInput({
               >
                 File
               </button>
-              <button
+              <button data-novus-id="global-switch-key-input-to-text"
                 type="button"
                 onClick={() => setInputMode("text")}
                 className={cn(
@@ -152,7 +152,7 @@ export default function KeyFileInput({
                   </span>
                 </>
               )}
-              <button
+              <button data-novus-id="global-clear-loaded-key-file"
                 type="button"
                 onClick={() => onChange("")}
                 className="text-2xs text-text-muted hover:text-text-primary transition-colors"

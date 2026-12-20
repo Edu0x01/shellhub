@@ -88,7 +88,7 @@ export default function CustomFieldsSection({
               (confirmKey === key ? (
                 <div className="flex items-center gap-1 shrink-0">
                   <span className="text-2xs text-text-muted">Remove?</span>
-                  <button
+                  <button data-novus-id="device-details-confirm-custom-field-removal"
                     type="button"
                     onClick={() => {
                       handleRemove(key);
@@ -98,7 +98,7 @@ export default function CustomFieldsSection({
                   >
                     Yes
                   </button>
-                  <button
+                  <button data-novus-id="device-details-cancel-custom-field-removal"
                     type="button"
                     onClick={() => setConfirmKey(null)}
                     className="px-1.5 py-0.5 rounded text-2xs font-semibold text-text-muted hover:text-text-primary hover:bg-hover-subtle transition-all"
@@ -140,7 +140,7 @@ export default function CustomFieldsSection({
             className="w-24 px-2.5 py-1 bg-card border border-border rounded-md text-xs text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-primary/40 transition-all"
           />
           <span className="text-text-muted text-xs">:</span>
-          <input
+          <input data-novus-id="device-details-enter-custom-field-value"
             type="text"
             value={valueInput}
             onChange={(e) => {

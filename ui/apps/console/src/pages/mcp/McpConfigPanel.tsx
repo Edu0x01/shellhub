@@ -78,7 +78,7 @@ function McpConfigPanel({
         {MCP_CLIENTS.map((c) => {
           const active = c.key === client.key;
           return (
-            <button
+            <button data-novus-id="mcp-choose-ai-client-for-setup"
               key={c.key}
               type="button"
               onClick={() => setClientKey(c.key)}

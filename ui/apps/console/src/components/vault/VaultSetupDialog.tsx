@@ -125,7 +125,7 @@ function SetupForm({ open, onClose, instanceId }: FormProps) {
                         : "border-border hover:border-border-light hover:bg-hover-subtle",
                     )}
                   >
-                    <input
+                    <input data-novus-id="secure-vault-choose-vault-storage-location"
                       type="radio"
                       name={`${instanceId}-storage`}
                       value={option.mode}

@@ -84,7 +84,7 @@ export default function UsageLimitField({
               className="border-0 bg-transparent rounded-none w-full h-full [&>div]:flex-1 [&>div]:min-w-0"
             />
           ) : (
-            <button
+            <button data-novus-id="global-set-custom-device-limit"
               type="button"
               aria-label="Set a custom device limit"
               onClick={goLimited}
@@ -95,7 +95,7 @@ export default function UsageLimitField({
           )}
         </div>
 
-        <button
+        <button data-novus-id="global-set-unlimited-key-usage"
           type="button"
           onClick={() => onChange(0)}
           className={cn(

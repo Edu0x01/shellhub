@@ -61,7 +61,7 @@ function KeysHoldingDevices({ holding }: { holding: ProvisioningKey[] }) {
   return (
     <Dropdown mode="content" portal open={open} onOpenChange={setOpen}>
       <Dropdown.Trigger>
-        <button type="button" className={TOOLBAR_CONTROL}>
+        <button data-novus-id="devices-open-keys-holding-waiting-devices" type="button" className={TOOLBAR_CONTROL}>
           Waiting for approval <CountBadge count={total} tone="waiting" />
           <ChevronDownIcon
             className={cn("w-3 h-3 transition-transform", open && "rotate-180")}

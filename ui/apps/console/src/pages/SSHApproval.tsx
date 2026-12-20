@@ -810,7 +810,7 @@ function BindingCard({
       )}
 
       <div className="flex justify-end px-4 py-2 border-t border-border bg-black/20">
-        <button
+        <button data-novus-id="global-sign-in-as-someone-else-for-ssh-request"
           type="button"
           onClick={switchAccount}
           className="text-xs text-primary underline underline-offset-2 hover:text-primary-600"

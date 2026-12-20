@@ -154,7 +154,7 @@ function AutoLockTimeoutSelect({
   return (
     <Dropdown placement="bottom-end" open={open} onOpenChange={setOpen}>
       <Dropdown.Trigger>
-        <button
+        <button data-novus-id="secure-vault-open-vault-auto-lock-options"
           type="button"
           aria-label="Auto-lock timeout"
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-sm text-text-primary bg-card border border-border rounded-md hover:border-border-light transition-colors"

@@ -559,7 +559,7 @@ export default function ConnectModal({
         }
         footerStart={
           externalUrl && (
-            <a
+            <a data-novus-id="global-open-shell-in-external-terminal"
               href={externalUrl}
               title="Open the shell in your own SSH client"
               className="inline-flex items-center gap-1.5 hover:text-text-primary transition-colors"

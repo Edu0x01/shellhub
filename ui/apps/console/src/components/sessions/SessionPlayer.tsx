@@ -428,7 +428,7 @@ export default function SessionPlayer({
           data-state={barShown ? "shown" : "hidden"}
           {...idle.barProps}
         >
-          <button
+          <button data-novus-id="global-play-or-pause-recording"
             type="button"
             aria-label={isPlaying ? "Pause" : "Play"}
             onClick={handlePlayPause}
@@ -451,7 +451,7 @@ export default function SessionPlayer({
             onSeek={seekTo}
           />
 
-          <button
+          <button data-novus-id="global-change-playback-speed"
             type="button"
             aria-label={`Playback speed ${speed}×, switch to ${nextSpeed}×`}
             title="Playback speed"

@@ -65,7 +65,7 @@ function GettingHelpItem({
       );
     case "no-subscription":
       return (
-        <button
+        <button data-novus-id="global-open-help-paywall"
           type="button"
           onClick={act(() => onNeedsPlan?.())}
           className={itemClass}
@@ -110,7 +110,7 @@ export default function AccountMenuItems({
   return (
     <>
       <div className="p-1.5">
-        <button
+        <button data-novus-id="global-open-account-from-account-menu"
           type="button"
           onClick={() => {
             onDone();
@@ -121,7 +121,7 @@ export default function AccountMenuItems({
           <UserIcon className={itemIconClass} />
           <span className={itemLabelClass}>Account</span>
         </button>
-        <button
+        <button data-novus-id="global-open-preferences-from-account-menu"
           type="button"
           onClick={() => {
             onDone();

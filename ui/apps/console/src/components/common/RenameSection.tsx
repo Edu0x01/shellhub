@@ -83,7 +83,7 @@ export default function RenameSection({
   return (
     <>
       <div className="flex items-center gap-2">
-        <input
+        <input data-novus-id="global-enter-new-name-in-rename-section"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}

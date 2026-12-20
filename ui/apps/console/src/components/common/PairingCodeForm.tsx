@@ -61,7 +61,7 @@ export default function PairingCodeForm({
                 &ndash;
               </span>
             )}
-            <input
+            <input data-novus-id="global-enter-device-pairing-code"
               ref={(el) => {
                 otp.inputRefs.current[index] = el;
               }}

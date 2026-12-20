@@ -100,7 +100,7 @@ function SessionActions({
     <div className="flex items-center justify-end gap-1.5">
       {hasTerminal && (
         <RestrictedAction permission={read}>
-          <button
+          <button data-novus-id="sessions-play-recording-from-sessions-list"
             type="button"
             className={PLAY_BTN}
             disabled={playing || recordingPartial || (!canPlay && premium)}

@@ -42,7 +42,7 @@ export default function UpsellDialog({
           <Button variant="ghost" onClick={onClose}>
             Not now
           </Button>
-          <a
+          <a data-novus-id="global-see-plans-from-upsell-dialog"
             href={PRICING_URL}
             target="_blank"
             rel="noopener noreferrer"

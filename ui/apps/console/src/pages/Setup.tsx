@@ -171,7 +171,7 @@ export default function Setup() {
               }
               labelAdornment={
                 !namespaceEdited && (
-                  <button
+                  <button data-novus-id="instance-setup-edit-first-namespace-name-in-setup"
                     type="button"
                     onClick={() => setNamespaceEdited(true)}
                     className="inline-flex items-center gap-1 text-2xs font-medium text-primary hover:text-primary-300 transition-colors"

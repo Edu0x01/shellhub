@@ -552,7 +552,7 @@ function EndpointModal({
                   : "bg-card/50 border-border hover:border-border-light",
               )}
             >
-              <input
+              <input data-novus-id="web-endpoints-target-custom-host-for-endpoint"
                 type="radio"
                 name="endpoint-target"
                 value="custom"
