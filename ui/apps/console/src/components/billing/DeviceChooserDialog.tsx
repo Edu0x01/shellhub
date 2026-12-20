@@ -27,6 +27,7 @@ import {
 import { useTableSort } from "@/hooks/useTableSort";
 import { normalizeDeviceTags } from "@/utils/deviceTags";
 import { pageCount } from "@/utils/pagination";
+import { trackEvent } from "@/utils/pendo";
 import BaseDialog from "../common/BaseDialog";
 import DataTable, { type Column } from "../common/DataTable";
 import DistroIcon from "../common/DistroIcon";
@@ -160,6 +161,10 @@ export default function DeviceChooserDialog({
       );
       if (choices.length === 0) return;
       await choice.mutateAsync({ body: { choices } });
+      trackEvent("Free plan devices chosen", {
+        selection: tab,
+        device_count: choices.length,
+      });
       onClose();
     } catch (err) {
       const status = isSdkError(err) ? err.status : undefined;

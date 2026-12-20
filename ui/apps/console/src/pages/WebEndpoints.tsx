@@ -57,6 +57,7 @@ import { useRowAction } from "@/hooks/useRowAction";
 import { formatRelative, formatDateShort, isUnsetTime } from "@/utils/date";
 import { propertyFilter, toBase64Json } from "@/utils/encoding";
 import { PER_PAGE } from "@/utils/pagination";
+import { trackEvent } from "@/utils/pendo";
 import { LABEL, LABEL_BASE } from "@/utils/styles";
 
 function neverExpires(expiresIn: string): boolean {
@@ -406,6 +407,11 @@ function EndpointModal({
               }
             : {}),
         },
+      });
+      trackEvent("Web endpoint created", {
+        tls_enabled: tlsEnabled,
+        custom_domain: domain !== "",
+        ttl_seconds: parseInt(ttl, 10),
       });
       onClose();
     } catch (err: unknown) {
@@ -849,10 +855,12 @@ function WebEndpointsContent() {
   });
   const deleteEndpoint = useRowAction({
     item: "web endpoint",
-    run: (endpoint: Webendpoint) =>
-      deleteEndpointMutation.mutateAsync({
+    run: async (endpoint: Webendpoint) => {
+      await deleteEndpointMutation.mutateAsync({
         path: { address: endpoint.address },
-      }),
+      });
+      trackEvent("Web endpoint deleted");
+    },
   });
   const [modalOpen, setModalOpen] = useState(false);
 

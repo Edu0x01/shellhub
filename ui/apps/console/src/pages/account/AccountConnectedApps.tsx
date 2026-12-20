@@ -23,6 +23,7 @@ import { useNamespaces } from "@/hooks/useNamespaceRequests";
 import { clientDisplayName, isolate } from "@/utils/bidi";
 import { formatDateFull } from "@/utils/date";
 import { machineKeyPrefix, machineLabel } from "@/utils/machine";
+import { trackEvent } from "@/utils/pendo";
 
 /**
  * Where the person is signed in, in three sections: the browsers signed in to this console, the
@@ -297,6 +298,9 @@ function GrantList({
         onConfirm={async () => {
           if (!revoking) return;
           await revoke.mutateAsync({ path: { id: revoking.id } });
+          trackEvent("Client disconnected", {
+            client_kind: revoking.client_kind,
+          });
           setRevoking(null);
         }}
         icon={<TrashIcon className="w-5 h-5" />}

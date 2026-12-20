@@ -13,6 +13,7 @@ import DialogHeader from "@/components/common/DialogHeader";
 import PasswordField from "@/components/common/fields/PasswordField";
 import { features } from "@/edition";
 import { useVaultStore } from "@/stores/vaultStore";
+import { trackEvent } from "@/utils/pendo";
 import { type VaultStorageMode } from "@/utils/vault-backend-factory";
 import { loadLegacyKeysFromStorage } from "@/utils/vault-backend-local";
 
@@ -74,6 +75,10 @@ function SetupForm({ open, onClose, instanceId }: FormProps) {
     if (!canSubmit) return;
     await initialize(password, serverEnabled ? mode : "local");
     if (useVaultStore.getState().status === "unlocked") {
+      trackEvent("Vault created", {
+        storage: serverEnabled ? mode : "local",
+        legacy_key_count: legacyCount,
+      });
       onClose();
     }
   };

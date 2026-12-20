@@ -9,6 +9,7 @@ import FormModal from "@/components/common/FormModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useVaultStore, DuplicateKeyError } from "@/stores/vaultStore";
 import type { VaultKeyEntry } from "@/types/vault";
+import { trackEvent } from "@/utils/pendo";
 import {
   validatePrivateKey,
   getFingerprint,
@@ -104,6 +105,11 @@ export default function KeyModal({ open, editKey, onClose }: Props) {
       } else {
         await addKey(payload);
       }
+      trackEvent("Vault key saved", {
+        action: isEdit ? "updated" : "added",
+        algorithm,
+        encrypted: !!values.encrypted,
+      });
       onClose();
     } catch (err: unknown) {
       if (err instanceof DuplicateKeyError) {

@@ -16,6 +16,7 @@ import {
   DEVICE_ROW_QUERIES,
 } from "@/hooks/useInvalidateQueries";
 import { useMemberDevices } from "@/hooks/useMemberDevices";
+import { trackEvent } from "@/utils/pendo";
 import { LABEL_BASE } from "@/utils/styles";
 import { RoleBadge } from "./constants";
 
@@ -62,6 +63,10 @@ export default function RemoveMemberModal({
         path: { tenant: tenantId, uid: member.id },
         query:
           keepDevices.length > 0 ? { keep_devices: keepDevices } : undefined,
+      });
+      trackEvent("Member removed", {
+        member_role: member.role,
+        kept_device_count: keepDevices.length,
       });
       onClose();
     } catch (err) {

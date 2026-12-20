@@ -49,6 +49,7 @@ import {
   setPendingDeviceCode,
 } from "@/utils/navigation";
 import { formatPairingCode, normalizePairingCode } from "@/utils/pairingCode";
+import { trackEvent } from "@/utils/pendo";
 import { getInitials } from "@/utils/string";
 import { LABEL } from "@/utils/styles";
 import {
@@ -194,6 +195,10 @@ export default function AcceptDeviceFlow({
         path: { uid: device.uid },
         ...(readyReplacedName ? { body: { replace: true } } : {}),
       });
+      trackEvent("Device accepted by pairing", {
+        flow: "device_code",
+        replaced_device: !!readyReplacedName,
+      });
       finish({
         kind: "success",
         device: readyReplacedName
@@ -216,6 +221,11 @@ export default function AcceptDeviceFlow({
       const data = await acceptPairing.mutateAsync({
         path: { code },
         body: { tenant_id: tenantId, ...(replacing ? { replace: true } : {}) },
+      });
+      trackEvent("Device accepted by pairing", {
+        flow: "pairing",
+        replaced_device: !!replacing,
+        team_device: !data.owner_id,
       });
       finish({
         kind: "pairing-success",

@@ -7,6 +7,7 @@ import {
 import GenerateApiKeyModal from "@/components/common/GenerateApiKeyModal";
 import { useCreateApiKey } from "@/hooks/useApiKeyRequests";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
+import { trackEvent } from "@/utils/pendo";
 import { KEY_NAME_HINT, KEY_NAME_MAX_LENGTH } from "@/utils/validation";
 import { FormRoleSelector } from "./constants";
 import { EXPIRY_OPTIONS } from "./helpers";
@@ -35,6 +36,10 @@ function GenerateKeyModal({
   const generate = async (values: GenerateKeyFormValues) => {
     const result = await createKey.mutateAsync({
       body: buildGenerateKeyBody(values),
+    });
+    trackEvent("API key generated", {
+      role: values.role,
+      expires_in_days: values.expiresIn,
     });
     return result.key;
   };

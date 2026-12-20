@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { adminDeleteUserMutation } from "@/client";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 
 interface UserDeletionDialogProps {
   open: boolean;
@@ -60,6 +61,7 @@ export default function UserDeletionDialog({
         setError("");
         try {
           await deleteUser.mutateAsync({ path: { id: userId } });
+          trackEvent("User deleted");
           onClose();
           onDeleted?.();
         } catch {

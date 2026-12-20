@@ -8,6 +8,7 @@ import BaseDialog from "@/components/common/BaseDialog";
 import DialogHeader from "@/components/common/DialogHeader";
 import { useAuthStore } from "@/stores/authStore";
 import { useVaultStore } from "@/stores/vaultStore";
+import { trackEvent } from "@/utils/pendo";
 import {
   serverVaultExists,
   migrateLocalToServer,
@@ -67,6 +68,7 @@ function SyncForm({
     setError(null);
     try {
       await action();
+      trackEvent("Vault storage moved", { direction });
       lock();
       await refreshStatus();
       onClose();

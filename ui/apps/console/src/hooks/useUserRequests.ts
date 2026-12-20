@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { getUserInfoOptions, resetMfaMutation } from "@/client";
 import { features } from "@/edition";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 
 /**
  * The signed-in account's info, namespace allowance included. Community never requests it, so
@@ -30,6 +31,7 @@ export function useCompleteMfaReset() {
   return useMutation({
     ...resetMfaMutation(),
     onSuccess: () => {
+      trackEvent("MFA reset completed");
       useAuthStore.setState({ mfaToken: null });
       void navigate("/login", {
         replace: true,

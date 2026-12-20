@@ -14,6 +14,7 @@ import {
   DEVICE_ROW_QUERIES,
 } from "@/hooks/useInvalidateQueries";
 import { useMemberDevices } from "@/hooks/useMemberDevices";
+import { trackEvent } from "@/utils/pendo";
 import { hasPermission } from "@/utils/permission";
 import { RoleSelector } from "./constants";
 import { assignableRoleOr, type AssignableRole } from "./helpers";
@@ -84,6 +85,11 @@ export default function MemberRoleDialog({
               devicesLeave && keepDevices.length > 0
                 ? { role: next, keep_devices: keepDevices }
                 : { role: next },
+          });
+          trackEvent("Member role changed", {
+            previous_role: current,
+            new_role: next,
+            kept_device_count: devicesLeave ? keepDevices.length : 0,
           });
         } catch (err) {
           throw new Error(apiErrorMessage(err), { cause: err });

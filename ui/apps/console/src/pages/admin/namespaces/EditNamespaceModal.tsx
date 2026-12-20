@@ -11,6 +11,7 @@ import FormModal from "@/components/common/FormModal";
 import ObjectName from "@/components/common/ObjectName";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import {
   NAMESPACE_NAME_HINT,
   NAMESPACE_NAME_MAX_LENGTH,
@@ -60,6 +61,7 @@ export default function EditNamespaceModal({
         path: { tenantID: namespace.tenant_id },
         body: buildEditNamespaceBody(namespace, values),
       });
+      trackEvent("Namespace updated by admin");
       onClose();
     } catch (err) {
       const message =

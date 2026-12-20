@@ -32,6 +32,7 @@ import MfaCodeField from "@/pages/account/MfaCodeField";
 import { recoveryEmailIsSignInEmail } from "@/pages/account/recoveryEmail";
 import { useAuthStore } from "@/stores/authStore";
 import { emailRefusalMessage } from "@/utils/emailRefusal";
+import { trackEvent } from "@/utils/pendo";
 
 const STALE_SIGN_IN =
   "Sign in again through your identity provider, then change the recovery email within ten minutes.";
@@ -117,6 +118,11 @@ export function EditProfileModal({
 
     try {
       await updateProfile(data);
+      trackEvent("Profile updated", {
+        name_changed: data.name !== undefined,
+        email_changed: data.email !== undefined,
+        recovery_email_changed: data.recovery_email !== undefined,
+      });
       const saved = useAuthStore.getState();
       const heldEmail = heldAddress(data.email, saved.email);
       const heldRecoveryEmail = heldAddress(

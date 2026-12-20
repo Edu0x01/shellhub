@@ -5,6 +5,7 @@ import { isSdkError } from "@/api/errors";
 import { confirmEmailChangeMutation } from "@/client";
 import AuthActions from "@/components/auth/AuthActions";
 import ScreenIntro from "@/components/layout/ScreenIntro";
+import { trackEvent } from "@/utils/pendo";
 
 const copy = {
   email: {
@@ -100,7 +101,20 @@ export default function ConfirmEmail() {
               size="lg"
               fullWidth
               loading={confirm.isPending}
-              onClick={() => confirm.mutate({ path: { uid }, body: { token } })}
+              onClick={() =>
+                confirm.mutate(
+                  { path: { uid }, body: { token } },
+                  {
+                    onSuccess: () =>
+                      trackEvent("Email change confirmed", {
+                        field:
+                          searchParams.get("field") === "recovery_email"
+                            ? "recovery_email"
+                            : "email",
+                      }),
+                  },
+                )
+              }
             >
               {confirm.isPending ? "Confirming..." : text.button}
             </Button>

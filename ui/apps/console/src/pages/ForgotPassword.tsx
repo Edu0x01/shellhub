@@ -7,6 +7,7 @@ import AuthActions from "@/components/auth/AuthActions";
 import FormInputField from "@/components/common/fields/rhf/FormInputField";
 import ScreenIntro from "@/components/layout/ScreenIntro";
 import { ignoreFailure } from "@/utils/failure";
+import { trackEvent } from "@/utils/pendo";
 import { recoverPassword } from "../client";
 import {
   forgotPasswordSchema,
@@ -36,7 +37,9 @@ export default function ForgotPassword() {
     await recoverPassword({
       body: { username: values.account },
       throwOnError: true,
-    }).catch(silenceToPreventAccountEnumeration);
+    })
+      .then(() => trackEvent("Password reset email sent"))
+      .catch(silenceToPreventAccountEnumeration);
 
     setLoading(false);
     setSent(true);

@@ -5,6 +5,7 @@ import ScreenIntro from "@/components/layout/ScreenIntro";
 import MfaCodeForm from "@/components/mfa/MfaCodeForm";
 import { useAuthStore } from "@/stores/authStore";
 import { resolvePostLoginRedirect } from "@/utils/navigation";
+import { trackEvent } from "@/utils/pendo";
 
 /**
  * The second factor at sign-in. Holds the partial token from the first step and exchanges it for
@@ -44,11 +45,12 @@ export default function MfaLogin() {
             to: `/mfa-recover${location.search}`,
           },
         ]}
-        onVerified={() =>
+        onVerified={() => {
+          trackEvent("Signed in", { method: "mfa" });
           void navigate(
             resolvePostLoginRedirect(new URLSearchParams(location.search)),
-          )
-        }
+          );
+        }}
       />
     </>
   );

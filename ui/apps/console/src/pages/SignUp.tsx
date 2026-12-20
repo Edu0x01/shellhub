@@ -23,6 +23,7 @@ import { useAuthConnectors } from "@/hooks/useAuthRequests";
 import { emailRefusalMessage } from "@/utils/emailRefusal";
 import { getPendingDeviceCode, hasPendingDeviceCode } from "@/utils/navigation";
 import { parsePairingCode } from "@/utils/pairingCode";
+import { trackEvent } from "@/utils/pendo";
 import { signUpSchema, type SignUpFormValues } from "./setup/schemas";
 
 const SERVER_FIELD_MAP: Record<string, keyof SignUpFormValues> = {
@@ -119,6 +120,12 @@ export default function SignUp() {
       }
       return;
     }
+
+    trackEvent("Account registered", {
+      email_marketing: acceptMarketing,
+      pending_device: !!deviceCode,
+      email_confirmation_required: !auth?.token,
+    });
 
     if (!auth?.token) {
       const confirm = new URLSearchParams({ identifier: values.email });

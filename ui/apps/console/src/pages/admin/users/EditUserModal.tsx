@@ -9,6 +9,7 @@ import { useHandOverSignOut } from "@/hooks/useHandOverSignOut";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
 import { useAuthStore } from "@/stores/authStore";
 import { emailRefusalMessage } from "@/utils/emailRefusal";
+import { trackEvent } from "@/utils/pendo";
 import UserFormFields from "./UserFormFields";
 import {
   userSchema,
@@ -77,6 +78,11 @@ export default function EditUserModal({
         await update();
         onClose();
       }
+      trackEvent("User updated by admin", {
+        admin: values.admin,
+        password_changed: values.password !== "",
+        own_account: isSelf,
+      });
     } catch (err) {
       const emailReason = apiErrorFields(err).email;
       if (emailReason) {

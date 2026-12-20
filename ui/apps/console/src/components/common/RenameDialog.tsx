@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import ContextualDialog from "@/components/common/ContextualDialog";
 import InputField from "@/components/common/fields/InputField";
 import type { RenameSectionProps } from "@/components/common/RenameSection";
+import { trackEvent } from "@/utils/pendo";
 import { renameErrorMessage, renameFieldLabel } from "@/utils/rename";
 
 /**
@@ -58,6 +59,7 @@ export default function RenameDialog({
         if (!next || next === currentName) return;
         try {
           await rename({ path: { uid }, body: { name: next } });
+          trackEvent("Device renamed", { entity_type: entityLabel });
         } catch (err) {
           throw new Error(renameErrorMessage(err, entityLabel), { cause: err });
         }

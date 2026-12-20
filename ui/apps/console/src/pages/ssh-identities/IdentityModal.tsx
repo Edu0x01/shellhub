@@ -18,6 +18,7 @@ import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
 import { useCreateSSHIdentity } from "@/hooks/useSSHIdentityRequests";
 import { keyExpiryPayload } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import {
   identityLifecyclePayload,
   sshIdentitySource,
@@ -114,6 +115,11 @@ function IdentityModal({
             ...identityLifecyclePayload(expiresIn, singleUse),
           },
         });
+        trackEvent("SSH identity added", {
+          principal_type: "api-key",
+          expires_in: expiresIn,
+          single_use: singleUse,
+        });
       } else {
         await createIdentity.mutateAsync({
           body: {
@@ -121,6 +127,10 @@ function IdentityModal({
             data: keyData.trim(),
             ...keyExpiryPayload(expiresIn),
           },
+        });
+        trackEvent("SSH identity added", {
+          principal_type: "user",
+          expires_in: expiresIn,
         });
       }
       onClose();

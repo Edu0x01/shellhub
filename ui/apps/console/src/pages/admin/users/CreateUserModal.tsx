@@ -5,6 +5,7 @@ import { createUserAdminMutation } from "@/client";
 import FormModal from "@/components/common/FormModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import UserFormFields from "./UserFormFields";
 import {
   userSchema,
@@ -44,6 +45,7 @@ export default function CreateUserModal({
       await createUser.mutateAsync({
         body: buildUserPayload("create", values),
       });
+      trackEvent("User created by admin", { admin: values.admin });
       onClose();
     } catch (err) {
       const message =

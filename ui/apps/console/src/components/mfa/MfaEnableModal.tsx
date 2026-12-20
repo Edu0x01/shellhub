@@ -15,6 +15,7 @@ import { useOtpInput } from "@/hooks/useOtpInput";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
 import { profileManagedBy } from "@/pages/account/managedBy";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 import { downloadRecoveryCodes } from "@/utils/recoveryCodes";
 import Modal from "../common/Modal";
 import { QRCodeDisplay } from "./QRCodeDisplay";
@@ -175,6 +176,7 @@ export default function MfaEnableModal({
         body: { code: otp.getValue() },
         throwOnError: true,
       });
+      trackEvent("MFA enabled");
       setStep(4);
     } catch (err) {
       setError(

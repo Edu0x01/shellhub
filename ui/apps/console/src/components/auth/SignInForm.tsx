@@ -16,6 +16,7 @@ import { useLockout } from "@/hooks/useLockout";
 import { loginSchema, type LoginFormValues } from "@/pages/setup/schemas";
 import { useAuthStore } from "@/stores/authStore";
 import { landingAfterSignIn, mfaLoginPath } from "@/utils/navigation";
+import { trackEvent } from "@/utils/pendo";
 
 interface SignInFormProps {
   redirect: string;
@@ -75,6 +76,7 @@ export default function SignInForm({
         return;
       }
 
+      trackEvent("Signed in", { method: "password" });
       if (onSignedIn) {
         onSignedIn();
       } else {
@@ -128,7 +130,10 @@ export default function SignInForm({
           in.
         </p>
         <MfaCodeForm
-          onVerified={onSignedIn}
+          onVerified={() => {
+            trackEvent("Signed in", { method: "mfa" });
+            onSignedIn();
+          }}
           submitLabel={submitLabel}
           links={[
             { label: "Use a recovery code", to: "/mfa-recover" },

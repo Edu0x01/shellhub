@@ -9,6 +9,7 @@ import {
 import GenerateApiKeyModal from "@/components/common/GenerateApiKeyModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import { KEY_NAME_MAX_LENGTH } from "@/utils/validation";
 import {
   generateInstanceKeySchema,
@@ -44,6 +45,9 @@ function GenerateInstanceKeyModal({
   const generate = async (values: GenerateInstanceKeyFormValues) => {
     const result = await createKey.mutateAsync({
       body: buildGenerateInstanceKeyBody(values),
+    });
+    trackEvent("Instance API key generated", {
+      expires_in_days: values.expiresAt,
     });
     return result.id;
   };

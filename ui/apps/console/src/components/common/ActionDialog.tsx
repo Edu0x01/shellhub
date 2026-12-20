@@ -27,6 +27,7 @@ import {
   replacementToConfirm,
 } from "@/utils/acceptErrors";
 import { isSubscriptionBlocked } from "@/utils/billing";
+import { trackEvent } from "@/utils/pendo";
 import { capitalize } from "@/utils/string";
 
 const OPERATION: Record<
@@ -139,6 +140,11 @@ export default function ActionDialog({
 
       return;
     }
+    trackEvent("Device status changed", {
+      operation,
+      entity_type: entityType,
+      replaced_device: !!replaced || !!serverReplaced,
+    });
     onSuccess(operation);
     onClose();
   };

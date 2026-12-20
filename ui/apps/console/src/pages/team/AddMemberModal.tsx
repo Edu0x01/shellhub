@@ -13,6 +13,7 @@ import { useDiscardGuard } from "@/hooks/useDiscardGuard";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useGenerateInvitationLink } from "@/hooks/useInvitationRequests";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
+import { trackEvent } from "@/utils/pendo";
 import { FormRoleSelector } from "./constants";
 import {
   addMemberSchema,
@@ -63,6 +64,10 @@ function AddMemberModal({ open, onClose, tenantId }: AddMemberModalProps) {
         body: buildAddMemberBody(values),
       });
       const link = result.link ?? "";
+      trackEvent("Member invited", {
+        role: values.role,
+        delivery: link ? "invitation_link" : "added_directly",
+      });
       if (link) setGeneratedLink(link);
       else setAddedDirectly(true);
     } catch (err) {

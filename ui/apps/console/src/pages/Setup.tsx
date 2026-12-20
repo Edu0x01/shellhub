@@ -19,6 +19,7 @@ import {
   UpcomingDeviceSteps,
 } from "@/components/firstRun/Trail";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 import { suggestNamespaceName } from "@/utils/validation";
 import { setupSchema, type SetupFormValues } from "./setup/schemas";
 
@@ -78,6 +79,7 @@ export default function Setup() {
         throwOnError: true,
       });
       token = data.token;
+      trackEvent("Instance setup completed");
     } catch (err: unknown) {
       setError(
         isSdkError(err) && err.status === 409

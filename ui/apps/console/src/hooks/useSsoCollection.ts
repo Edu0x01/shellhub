@@ -15,6 +15,7 @@ import {
   resolvePostLoginRedirect,
   type SsoVia,
 } from "@/utils/navigation";
+import { trackEvent } from "@/utils/pendo";
 import { reportSignUp } from "@/utils/tagManager";
 
 type Collected = { token: string; signedUp: boolean } | { mfaToken: string };
@@ -109,6 +110,10 @@ export function useSsoCollection({
 
         if (session.signedUp) reportSignUp(pendingProvider);
         await signInWith(session.token);
+        trackEvent("Signed in", {
+          method: complete ? via : "token",
+          signed_up: session.signedUp,
+        });
         sessionStorage.removeItem(SSO_RESTART_KEY);
         const returnTo = complete ? consumeSignInReturn(via) : null;
         void navigate(

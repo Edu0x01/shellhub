@@ -19,6 +19,7 @@ import { features } from "@/edition";
 import { useNamespaces } from "@/hooks/useNamespaceRequests";
 import { profileManagedBy } from "@/pages/account/managedBy";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 
 const OWNS_NAMESPACE_MESSAGE = "user still has a owned namespace";
 
@@ -56,6 +57,7 @@ function DeleteAccountDialog({
     setError("");
     try {
       await deleteUser(mfaEnabled ? { code: factor } : { password: factor });
+      trackEvent("Account deleted", { namespace_owner: isNamespaceOwner });
     } catch (err) {
       setFactor("");
       setError(deleteAccountErrorMessage(err, mfaEnabled));

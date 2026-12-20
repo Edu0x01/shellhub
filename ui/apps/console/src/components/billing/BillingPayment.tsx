@@ -31,6 +31,7 @@ import {
   useSetDefaultPaymentMethod,
 } from "@/hooks/useBilling";
 import { useCurrentNamespace } from "@/hooks/useNamespaceRequests";
+import { trackEvent } from "@/utils/pendo";
 import { stripeErrorMessage } from "@/utils/stripeErrors";
 import BillingIcon from "./BillingIcon";
 
@@ -188,6 +189,9 @@ function BillingPaymentInner({
         return;
       }
       await attachPm.mutateAsync({ body: { id: paymentMethod.id } });
+      trackEvent("Payment method added", {
+        card_brand: paymentMethod.card?.brand,
+      });
       await refetchCustomer();
       card.clear();
       setIsAddingCard(false);
