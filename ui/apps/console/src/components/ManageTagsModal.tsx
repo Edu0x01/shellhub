@@ -235,7 +235,7 @@ export default function ManageTagsModal({
                 >
                   {editingTag === tag.name ? (
                     <div className="flex-1">
-                      <input
+                      <input data-novus-id="global-edit-tag-name"
                         type="text"
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}

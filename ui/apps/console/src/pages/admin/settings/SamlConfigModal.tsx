@@ -181,7 +181,7 @@ export default function SamlConfigModal({
       )}
 
       <div className="border border-border rounded-lg overflow-hidden">
-        <button
+        <button data-novus-id="authentication-toggle-saml-advanced-settings"
           type="button"
           onClick={() => setShowAdvanced((v) => !v)}
           className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-hover-subtle transition-colors"

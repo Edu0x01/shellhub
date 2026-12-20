@@ -199,7 +199,7 @@ export default function AreaDevicesPanel({
         <ul>
           {devices.map((device) => (
             <li key={device.uid}>
-              <button
+              <button data-novus-id="device-map-open-device-brief-from-area-list"
                 type="button"
                 onClick={() => setBriefed(device)}
                 className="flex w-full items-center gap-3 border-b border-border/60 px-4 py-2.5 text-left hover:bg-hover-medium"

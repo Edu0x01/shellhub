@@ -40,7 +40,7 @@ function PagePicker({
         onOpenChange={setOpen}
       >
         <Dropdown.Trigger>
-          <button
+          <button data-novus-id="global-open-admin-page-picker"
             type="button"
             disabled={disabled}
             aria-label={`Admin page: ${current?.label ?? "choose a page"}`}

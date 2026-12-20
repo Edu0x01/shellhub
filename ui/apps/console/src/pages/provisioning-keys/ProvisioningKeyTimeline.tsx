@@ -235,7 +235,7 @@ function DetailsToggle({
   className: string;
 }) {
   return (
-    <button
+    <button data-novus-id="global-toggle-registration-details"
       type="button"
       onClick={onToggle}
       aria-expanded={open}
@@ -605,7 +605,7 @@ function SortMenu({
   return (
     <Dropdown placement="bottom-end" portal open={open} onOpenChange={setOpen}>
       <Dropdown.Trigger>
-        <button
+        <button data-novus-id="global-open-registration-sort-menu"
           type="button"
           aria-label={`Sort registrations: ${REGISTRATION_SORTS[sort].label}`}
           className={TOOLBAR_CONTROL}

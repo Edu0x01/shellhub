@@ -240,7 +240,7 @@ export default function ModeField({
                   : "border-border hover:border-border-strong",
               )}
             >
-              <button
+              <button data-novus-id="global-choose-provisioning-key-registration-mode"
                 type="button"
                 role="radio"
                 aria-checked={selected}

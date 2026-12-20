@@ -62,7 +62,7 @@ export default function MethodCards({
           />
         ))}
       </RadioGroupField>
-      <button
+      <button data-novus-id="add-device-interactive-show-all-install-methods"
         type="button"
         onClick={() => setShowAll(!showAll)}
         className="flex items-center justify-center gap-1.5 w-full py-2 text-2xs font-mono text-text-muted hover:text-primary transition-colors"

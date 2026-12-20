@@ -59,7 +59,7 @@ export function TagFilterList({
           filtered.map((tag) => {
             const active = filterTags.includes(tag);
             return (
-              <button
+              <button data-novus-id="global-toggle-tag-filter"
                 type="button"
                 key={tag}
                 onClick={() => {
@@ -99,7 +99,7 @@ export function TagFilterList({
 
       <div className="p-2 border-t border-border space-y-1">
         {hasActive && (
-          <button
+          <button data-novus-id="global-clear-tag-filters-from-dropdown"
             type="button"
             onClick={() => {
               onClearAll();
@@ -110,7 +110,7 @@ export function TagFilterList({
             Clear all
           </button>
         )}
-        <button
+        <button data-novus-id="global-open-manage-tags-from-filter"
           type="button"
           onClick={() => {
             close();
@@ -149,7 +149,7 @@ function TagFilterDropdown({
   return (
     <Dropdown mode="content" portal open={open} onOpenChange={setOpen}>
       <Dropdown.Trigger>
-        <button
+        <button data-novus-id="containers-open-container-tag-filter"
           type="button"
           className={cn(
             "flex items-center gap-1.5 h-9 px-3 text-xs font-medium rounded-md border transition-all duration-150",

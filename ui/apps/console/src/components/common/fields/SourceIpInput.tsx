@@ -153,7 +153,7 @@ export default function SourceIpInput({
       </div>
 
       {canAdd && (
-        <button
+        <button data-novus-id="access-policies-add-policy-source-ip"
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={commitDraft}

@@ -135,7 +135,7 @@ function Tab({
         </span>
       )}
       {onClose && (
-        <button
+        <button data-novus-id="global-close-workspace-tab"
           type="button"
           tabIndex={-1}
           aria-label={`Close ${label}`}

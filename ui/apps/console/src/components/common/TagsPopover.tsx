@@ -94,7 +94,7 @@ export default function TagsPopover({
         {tags.length > 0 ? (
           <div className="flex flex-wrap items-center gap-1">
             {tags.map((tag) => (
-              <button
+              <button data-novus-id="global-filter-by-tag-chip"
                 type="button"
                 key={tag}
                 onClick={(e) => {
@@ -188,7 +188,7 @@ export default function TagsPopover({
                         !inputMalformed && (
                           <div className="mt-1.5 max-h-[140px] overflow-y-auto border border-border rounded-lg divide-y divide-border/60">
                             {suggestions.map((tag) => (
-                              <button
+                              <button data-novus-id="global-add-existing-tag-from-popover"
                                 type="button"
                                 key={tag}
                                 onClick={() => void handleAdd(tag)}

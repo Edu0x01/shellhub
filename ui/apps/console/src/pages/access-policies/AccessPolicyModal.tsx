@@ -122,7 +122,7 @@ function LoginsInput({
           </IconButton>
         </span>
       ))}
-      <input
+      <input data-novus-id="access-policies-enter-policy-login"
         ref={inputRef}
         type="text"
         value={draft}
@@ -654,7 +654,7 @@ function AccessPolicyModal({
                   >
                     Roles
                   </button>
-                  <button
+                  <button data-novus-id="access-policies-show-member-subjects"
                     type="button"
                     className={TABBTN(whoTab === "user")}
                     onClick={() => setWhoTab("user")}
