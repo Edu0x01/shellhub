@@ -27,6 +27,7 @@ import {
 import FormModal from "@/components/common/FormModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import KeyDataInput from "./KeyDataInput";
 import {
   DEFAULT_VALUES,
@@ -94,6 +95,7 @@ export default function KeyModal({
       } else {
         await createKey.mutateAsync({ body: buildKeyBody(values) });
       }
+      trackEvent("Public key saved", { change: isEdit ? "updated" : "added" });
       onClose();
     } catch (err: unknown) {
       if (!isEdit && isSdkError(err) && err.status === 409) {

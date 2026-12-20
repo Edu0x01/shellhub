@@ -13,6 +13,7 @@ import type { TerminalSession } from "@/stores/terminalStore";
 import { useTerminalStore } from "@/stores/terminalStore";
 import { useTerminalThemeStore } from "@/stores/terminalThemeStore";
 import { attempt } from "@/utils/failure";
+import { trackEvent } from "@/utils/pendo";
 import { OpfsCastRecorder } from "@/utils/recordings";
 import { nextFontSize } from "./fontSizeShortcut";
 import {
@@ -29,6 +30,7 @@ import {
 } from "./terminalErrors";
 
 const FIT_SETTLE_MS = 100;
+const trackedTerminalSessions = new Set<string>();
 const HIDE_CURSOR = "\x1b[?25l";
 
 interface TerminalInstanceProps {
@@ -168,7 +170,19 @@ export default function TerminalInstance({
         text: (text) => term.write(text),
         status: (status) => {
           useTerminalStore.getState().setConnectionStatus(opened.id, status);
-          if (status === "connected") void startRecording();
+          if (status === "connected") {
+            if (!trackedTerminalSessions.has(opened.id)) {
+              trackedTerminalSessions.add(opened.id);
+              trackEvent("Terminal session opened", {
+                auth_method:
+                  opened.privateKey || opened.browserKey || opened.fingerprint
+                    ? "public_key"
+                    : "password",
+                recorded: !!opened.record,
+              });
+            }
+            void startRecording();
+          }
         },
         reconnecting: setReconnecting,
         session: (uid) => {

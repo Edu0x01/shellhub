@@ -13,6 +13,7 @@ import {
 } from "@/components/common/fields/rhf";
 import FormModal from "@/components/common/FormModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
+import { trackEvent } from "@/utils/pendo";
 import {
   buildConnectorConfig,
   buildConnectorDefaults,
@@ -89,6 +90,10 @@ export default function ConnectorModal({
       } else {
         await createSsoConnector({ body, throwOnError: true });
       }
+      trackEvent("Identity provider configured", {
+        change: editing ? "updated" : "added",
+        provider_type: values.type,
+      });
       onSaved();
       onClose();
     } catch (err) {

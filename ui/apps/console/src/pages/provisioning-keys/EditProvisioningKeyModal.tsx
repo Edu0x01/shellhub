@@ -6,6 +6,7 @@ import { type ProvisioningKey, type ProvisioningKeyUpdate } from "@/client";
 import Modal from "@/components/common/Modal";
 import { useUpdateProvisioningKey } from "@/hooks/useProvisioningKeyRequests";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
+import { trackEvent } from "@/utils/pendo";
 import { validateKeyName } from "@/utils/validation";
 import ExpirationField from "./ExpirationField";
 import { getRemainingDays, keyExpiryUpdatePayload } from "./helpers";
@@ -145,6 +146,14 @@ function EditProvisioningKeyModal({
       await updateKey.mutateAsync({
         path: { key: provisioningKey.name },
         body,
+      });
+      trackEvent("Provisioning key updated", {
+        mode,
+        expiry_changed: expiryTouched,
+        has_usage_limit: !!usageLimit,
+        ephemeral: form.ephemeral,
+        replace_offline_devices: form.replaceOfflineDevices,
+        tag_count: form.tags.length,
       });
       onClose();
     } catch (err) {

@@ -11,6 +11,7 @@ import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
 import { keyExpiryPayload } from "@/utils/date";
 import { buildInstallCommand } from "@/utils/installCommand";
+import { trackEvent } from "@/utils/pendo";
 import { LABEL } from "@/utils/styles";
 import { KEY_NAME_HINT, validateKeyName } from "@/utils/validation";
 import ExpirationField from "./ExpirationField";
@@ -89,6 +90,14 @@ function CreateProvisioningKeyModal({
           replace_offline_devices: form.replaceOfflineDevices,
           tags: form.tags,
         },
+      });
+      trackEvent("Provisioning key created", {
+        mode,
+        expires_in_days: expiresIn,
+        has_usage_limit: !!form.usageLimit,
+        ephemeral: form.ephemeral,
+        replace_offline_devices: form.replaceOfflineDevices,
+        tag_count: form.tags.length,
       });
       setGeneratedKey(result.key);
       onCreated?.(name.trim());

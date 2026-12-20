@@ -47,6 +47,7 @@ import {
 } from "@/stores/terminalThemeStore";
 import { readableOn } from "@/utils/color";
 import { formatCount } from "@/utils/count";
+import { trackEvent } from "@/utils/pendo";
 import {
   BANNER_MAX_LENGTH,
   bannerSchema,
@@ -205,7 +206,9 @@ function NamespaceModelCard({ ns }: { ns: Namespace }) {
           onConfirm={async () => {
             setOpen(false);
             await run(() =>
-              upgrade.mutateAsync({ path: { tenant: ns.tenant_id } }),
+              upgrade
+                .mutateAsync({ path: { tenant: ns.tenant_id } })
+                .then(() => trackEvent("Namespace upgraded")),
             );
           }}
         />
@@ -236,10 +239,17 @@ function RecordingCard({ ns }: { ns: Namespace }) {
           disabled={!canChange || editNs.isPending}
           onToggle={() =>
             void run(() =>
-              editNs.mutateAsync({
-                path: { tenant: ns.tenant_id },
-                body: { settings: { session_record: !recording } },
-              }),
+              editNs
+                .mutateAsync({
+                  path: { tenant: ns.tenant_id },
+                  body: { settings: { session_record: !recording } },
+                })
+                .then(() =>
+                  trackEvent("Namespace SSH setting changed", {
+                    setting: "session_recording",
+                    enabled: !recording,
+                  }),
+                ),
             )
           }
         />
@@ -310,10 +320,17 @@ function EnforceSignaturesCard({ ns }: { ns: Namespace }) {
 
   const save = (next: boolean) =>
     run(() =>
-      editNs.mutateAsync({
-        path: { tenant: ns.tenant_id },
-        body: { settings: { require_verified_device_key: next } },
-      }),
+      editNs
+        .mutateAsync({
+          path: { tenant: ns.tenant_id },
+          body: { settings: { require_verified_device_key: next } },
+        })
+        .then(() =>
+          trackEvent("Namespace SSH setting changed", {
+            setting: "signature_enforcement",
+            enabled: next,
+          }),
+        ),
     );
 
   const disabled =
@@ -444,6 +461,10 @@ function BannerModal({
       await editNs.mutateAsync({
         path: { tenant: ns.tenant_id },
         body: { settings: { connection_announcement: values.banner } },
+      });
+      trackEvent("Namespace SSH setting changed", {
+        setting: "login_banner",
+        enabled: values.banner.trim() !== "",
       });
       onClose();
     } catch {

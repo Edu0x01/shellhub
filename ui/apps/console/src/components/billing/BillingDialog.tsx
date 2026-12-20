@@ -12,6 +12,7 @@ import {
 import { startTransition, useState } from "react";
 import { isSdkError } from "@/api/errors";
 import { useCreateSubscription, useSubscription } from "@/hooks/useBilling";
+import { trackEvent } from "@/utils/pendo";
 import BaseDialog from "../common/BaseDialog";
 import BillingCheckout from "./BillingCheckout";
 import BillingLetter from "./BillingLetter";
@@ -62,6 +63,7 @@ export default function BillingDialog({
         );
         return;
       }
+      trackEvent("Subscription started", { status: subStatus });
       startTransition(() => setStep(TOTAL_STEPS));
     } catch (err) {
       const status = isSdkError(err) ? err.status : undefined;

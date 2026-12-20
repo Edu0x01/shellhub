@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { isSdkError } from "@/api/errors";
 import { useCreateNamespace } from "@/hooks/useNamespaceRequests";
 import { consumePendingDeviceCode } from "@/utils/navigation";
+import { trackEvent } from "@/utils/pendo";
 import { validateNamespaceName } from "@/utils/validation";
 
 const GENERIC_ERROR = "An unexpected error occurred. Please try again.";
@@ -75,6 +76,7 @@ export function useNamespaceCreateForm({
     setIsPending(true);
     try {
       await (create ?? createAndLand)(name);
+      trackEvent("Namespace created");
       onCreated?.();
     } catch (caught) {
       setSubmitError(namespaceCreateError(caught));

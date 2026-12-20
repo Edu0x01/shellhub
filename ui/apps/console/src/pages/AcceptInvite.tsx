@@ -30,6 +30,7 @@ import {
 import { useSwitchNamespace } from "@/hooks/useNamespaceRequests";
 import { useSignOut } from "@/hooks/useSignOut";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 import { inviteSchema, type InviteFormValues } from "./setup/schemas";
 
 type Branch =
@@ -165,6 +166,7 @@ export default function AcceptInvite() {
     }
 
     if (token) {
+      trackEvent("Invitation accepted", { account: "new" });
       setPostAction({ kind: "joined", token });
       return;
     }
@@ -186,6 +188,7 @@ export default function AcceptInvite() {
         path: { tenant },
         body: { code: invite },
       });
+      trackEvent("Invitation accepted", { account: "existing" });
       setShowConfirm(false);
       setPostAction({ kind: "joined" });
     } catch {

@@ -44,6 +44,7 @@ import { usePrincipalName } from "@/hooks/usePrincipalName";
 import { useRecordingPermissions } from "@/hooks/useRecordingPermissions";
 import { useCloseSession } from "@/hooks/useSessionRequests";
 import { isolate } from "@/utils/bidi";
+import { trackEvent } from "@/utils/pendo";
 import { AVAILABLE_WHEN_SESSION_ENDS, recordingId } from "@/utils/recordings";
 import {
   sessionDeviceName,
@@ -298,6 +299,7 @@ export default function SessionDetails() {
         path: { uid },
         body: { device: session.device_uid ?? session.device?.uid ?? "" },
       });
+      trackEvent("Session closed");
       setShowClose(false);
     } catch {
       setCloseError("Failed to close session. Check your permissions.");

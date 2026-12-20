@@ -23,6 +23,7 @@ import { RoleBadge } from "@/pages/team/constants";
 import { roleSummary } from "@/pages/team/helpers";
 import { useAuthStore } from "@/stores/authStore";
 import { formatDateShort } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import { getInitials } from "@/utils/string";
 import {
   NAMESPACE_NAME_HINT,
@@ -62,6 +63,7 @@ function RenameModal({
         path: { tenant: tenantId },
         body: { name: values.name },
       });
+      trackEvent("Namespace renamed");
       onClose();
     } catch {
       setError("root", {

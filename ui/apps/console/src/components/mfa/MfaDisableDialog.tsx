@@ -19,6 +19,7 @@ import {
   mfaResetRequestError,
 } from "@/stores/authErrors";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 
 interface MfaDisableDialogProps {
   open: boolean;
@@ -106,9 +107,11 @@ export default function MfaDisableDialog({
             }),
           "MFA disabled. Sign in again.",
         );
+        trackEvent("MFA disabled", { method: mode });
         return;
       }
 
+      trackEvent("MFA disabled", { method: mode });
       setEmailRequested(false);
       otpMainEmail.reset();
       otpRecoveryEmail.reset();

@@ -5,6 +5,7 @@ import {
   useRecordOnboardingSurvey,
 } from "@/hooks/useOnboardingSurvey";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 import FirstRunLayout from "./FirstRunLayout";
 import OnboardingSurveyForm from "./survey/OnboardingSurveyForm";
 
@@ -39,7 +40,10 @@ export default function OnboardingSurveyGate() {
       <OnboardingSurveyForm
         survey={survey}
         known={{ name, email }}
-        onDone={() => record("answered")}
+        onDone={() => {
+          trackEvent("Onboarding survey answered");
+          record("answered");
+        }}
         onSkip={() => record("skipped")}
       />
     </FirstRunLayout>

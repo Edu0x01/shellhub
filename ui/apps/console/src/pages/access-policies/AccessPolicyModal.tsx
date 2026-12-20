@@ -36,6 +36,7 @@ import {
 } from "@/hooks/useNamespaceRequests";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
 import { useTags } from "@/hooks/useTagRequests";
+import { trackEvent } from "@/utils/pendo";
 import { LABEL, LABEL_BASE } from "@/utils/styles";
 import { NAME_MAX_LENGTH } from "@/utils/validation";
 import {
@@ -500,6 +501,10 @@ function AccessPolicyModal({
       } else {
         await createPolicy.mutateAsync({ body });
       }
+      trackEvent("Access policy saved", {
+        change: isEdit ? "updated" : "created",
+        require_reauth: body.require_reauth,
+      });
       onClose();
     } catch (err: unknown) {
       setError(

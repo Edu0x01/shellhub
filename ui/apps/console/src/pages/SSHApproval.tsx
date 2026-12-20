@@ -36,6 +36,7 @@ import { useSSHApproval, ApprovalDetails } from "@/hooks/useSSHApproval";
 import { profileManagedBy } from "@/pages/account/managedBy";
 import { useAuthStore } from "@/stores/authStore";
 import { formatDateFull } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import { getInitials } from "@/utils/string";
 
 const LIST = "/ssh-identities";
@@ -131,9 +132,17 @@ export default function SSHApproval({
             totalSeconds={totalSeconds}
             deciding={deciding}
             actionError={actionError}
-            onConfirm={() => void confirm().then(decided)}
+            onConfirm={() =>
+              void confirm().then((confirmed) => {
+                if (confirmed !== null) {
+                  trackEvent("SSH request approved", { kind: details.kind });
+                }
+                decided(confirmed);
+              })
+            }
             onReject={() => void reject().then(decided)}
             onReauthed={(code) => {
+              trackEvent("SSH request approved", { kind: details.kind });
               setConfirmationCode(code);
               markConfirmed();
               decided(code);

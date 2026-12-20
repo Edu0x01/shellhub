@@ -29,6 +29,7 @@ import {
 import FormModal from "@/components/common/FormModal";
 import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import {
   ruleSchema,
   DEFAULT_VALUES,
@@ -87,6 +88,12 @@ export default function RuleModal({
       } else {
         await createRule.mutateAsync({ body });
       }
+      trackEvent("Firewall rule saved", {
+        change: isEdit ? "updated" : "created",
+        rule_action: body.action,
+        active: body.active,
+        device_filter: values.filterOption,
+      });
       onClose();
     } catch (err: unknown) {
       setError("root", {

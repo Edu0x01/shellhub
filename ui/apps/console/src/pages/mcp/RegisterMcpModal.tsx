@@ -19,6 +19,7 @@ import { useDrawerForm } from "@/hooks/useDrawerForm";
 import { useHasPermission } from "@/hooks/useHasPermission";
 import { useCommandsAvailable } from "@/hooks/useNamespaceLegacy";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
+import { trackEvent } from "@/utils/pendo";
 import { KEY_NAME_HINT, KEY_NAME_MAX_LENGTH } from "@/utils/validation";
 import { EXPIRY_OPTIONS } from "../team/helpers";
 import McpConfigPanel from "./McpConfigPanel";
@@ -94,6 +95,12 @@ function RegisterMcpModal({
       return;
     }
 
+    trackEvent("MCP connection registered", {
+      runs_commands: !!runs,
+      can_manage: values.manage,
+      device_reach: values.reach,
+      expires_in_days: values.expiresIn,
+    });
     setGeneratedKey(created.key);
 
     const policy = buildRegisterMcpPolicyBody(submitted, created.id);

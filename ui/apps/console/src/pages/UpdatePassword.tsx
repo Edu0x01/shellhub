@@ -7,6 +7,7 @@ import { updateRecoverPassword } from "@/client";
 import AuthActions from "@/components/auth/AuthActions";
 import { FormPasswordField } from "@/components/common/fields/rhf";
 import ScreenIntro from "@/components/layout/ScreenIntro";
+import { trackEvent } from "@/utils/pendo";
 import {
   updatePasswordSchema,
   type UpdatePasswordFormValues,
@@ -41,6 +42,7 @@ export default function UpdatePassword() {
         body: { token, password: values.password },
         throwOnError: true,
       });
+      trackEvent("Password reset completed");
       void navigate("/login", {
         state: { notice: "Password updated successfully. Please sign in." },
       });

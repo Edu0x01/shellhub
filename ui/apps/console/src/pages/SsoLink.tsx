@@ -6,6 +6,7 @@ import { linkProviderAccountMutation, linkSamlAccountMutation } from "@/client";
 import AuthActions from "@/components/auth/AuthActions";
 import ScreenIntro from "@/components/layout/ScreenIntro";
 import { getSafeRedirect, landingAfterSignIn } from "@/utils/navigation";
+import { trackEvent } from "@/utils/pendo";
 import { readSsoVia } from "@/utils/ssoLanding";
 
 /**
@@ -67,7 +68,17 @@ export default function SsoLink() {
               size="lg"
               fullWidth
               loading={link.isPending}
-              onClick={() => link.mutate({})}
+              onClick={() =>
+                link.mutate(
+                  {},
+                  {
+                    onSuccess: () =>
+                      trackEvent("Account linked to single sign-on", {
+                        via: readSsoVia(searchParams),
+                      }),
+                  },
+                )
+              }
             >
               {link.isPending ? "Linking..." : "Link Account"}
             </Button>

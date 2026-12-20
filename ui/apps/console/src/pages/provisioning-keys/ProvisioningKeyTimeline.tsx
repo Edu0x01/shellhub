@@ -29,6 +29,7 @@ import {
 import { TOOLBAR_CONTROL } from "@/pages/devices/toolbar";
 import { formatCount } from "@/utils/count";
 import { formatDateFull } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import EventPublicKey from "./EventPublicKey";
 
 type Outcome =
@@ -550,7 +551,10 @@ function RegistrationActivity({
           key={deviceActions.actionKey}
           action={deviceActions.action}
           onClose={deviceActions.close}
-          onSuccess={deviceActions.handleSuccess}
+          onSuccess={(operation) => {
+            trackEvent("Registration decided", { decision: operation });
+            deviceActions.handleSuccess(operation);
+          }}
           entityType="device"
           runAction={runDeviceAction}
         />

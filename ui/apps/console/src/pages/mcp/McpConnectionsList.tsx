@@ -29,6 +29,7 @@ import { useCommandsAvailable } from "@/hooks/useNamespaceLegacy";
 import { useRowAction } from "@/hooks/useRowAction";
 import { useApiKeySshIdentities } from "@/hooks/useSSHIdentityRequests";
 import { formatDateShort, formatExpiry } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import { ExpiredBadge } from "../team/constants";
 import { isExpired } from "../team/helpers";
 import KeySshAccessModal from "../team/KeySshAccessModal";
@@ -150,8 +151,10 @@ function McpConnectionsList({ onRegister }: { onRegister: () => void }) {
   const deleteKey = useDeleteApiKey();
   const deleteConnection = useRowAction({
     item: "connection",
-    run: (connection: ApiKey) =>
-      deleteKey.mutateAsync({ path: { key: connection.name } }),
+    run: async (connection: ApiKey) => {
+      await deleteKey.mutateAsync({ path: { key: connection.name } });
+      trackEvent("MCP connection deleted");
+    },
   });
   const [setupTarget, setSetupTarget] = useState<ApiKey | null>(null);
   const [sshTarget, setSshTarget] = useState<ApiKey | null>(null);

@@ -45,6 +45,7 @@ import {
 } from "@/hooks/useSSHIdentityRequests";
 import { useAuthStore } from "@/stores/authStore";
 import { formatDateFull, formatDateShort } from "@/utils/date";
+import { trackEvent } from "@/utils/pendo";
 import {
   shortFingerprint,
   sshIdentityEndOfLife,
@@ -99,8 +100,12 @@ export default function SSHIdentities() {
   const revokeIdentity = useRowAction({
     item: "key",
     verb: "revoke",
-    run: (identity: SshIdentity) =>
-      revokeIdentityMutation.mutateAsync({ path: { id: identity.id } }),
+    run: async (identity: SshIdentity) => {
+      await revokeIdentityMutation.mutateAsync({ path: { id: identity.id } });
+      trackEvent("SSH identity revoked", {
+        principal_type: identity.principal_type,
+      });
+    },
   });
   const modal = useEditModal<SshIdentity>();
 

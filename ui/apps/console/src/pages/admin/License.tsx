@@ -34,6 +34,7 @@ import {
   validateLicenseFile,
   getLicenseAlertConfig,
 } from "@/utils/license";
+import { trackEvent } from "@/utils/pendo";
 
 function DetailRow({
   label,
@@ -206,6 +207,7 @@ function LicenseUpload() {
     setFeedback(null);
     try {
       await upload.mutateAsync({ body: { file } });
+      trackEvent("License installed");
       setFeedback({
         type: "success",
         message: "License uploaded successfully.",

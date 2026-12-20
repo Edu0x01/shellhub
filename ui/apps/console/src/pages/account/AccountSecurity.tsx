@@ -26,6 +26,7 @@ import { mfaCodeRefusal } from "@/pages/account/mfaCode";
 import MfaCodeField from "@/pages/account/MfaCodeField";
 import { recoveryEmailIsSignInEmail } from "@/pages/account/recoveryEmail";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 
 function ChangePasswordModal({
   open,
@@ -70,6 +71,7 @@ function ChangePasswordModal({
           ),
         "Password changed. Sign in with your new password.",
       );
+      trackEvent("Password changed", { mfa_enabled: mfaEnabled });
     } catch (err) {
       const mfaCodeRefused = mfaCodeRefusal(err);
       if (mfaCodeRefused) {

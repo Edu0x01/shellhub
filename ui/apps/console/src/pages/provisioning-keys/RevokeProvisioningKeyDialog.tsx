@@ -6,6 +6,7 @@ import InputField from "@/components/common/fields/InputField";
 import ObjectName from "@/components/common/ObjectName";
 import { useUpdateProvisioningKey } from "@/hooks/useProvisioningKeyRequests";
 import { useResetOnOpen } from "@/hooks/useResetOnOpen";
+import { trackEvent } from "@/utils/pendo";
 
 /**
  * Confirms revoking a provisioning key. Revoking is final — unlike disabling, it cannot be undone —
@@ -38,6 +39,7 @@ export default function RevokeProvisioningKeyDialog({
         path: { key: provisioningKey.name },
         body: { revoked: true },
       });
+      trackEvent("Provisioning key revoked");
       onRevoked();
     } catch {
       setError("Failed to revoke Provisioning Key.");

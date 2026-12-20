@@ -15,6 +15,7 @@ import {
   useInvalidateByIds,
   DEVICE_ROW_QUERIES,
 } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 import { LABEL, LABEL_BASE } from "@/utils/styles";
 
 const UNCHANGED = [
@@ -51,6 +52,7 @@ export default function MakeTeamDeviceModal({
     setError(null);
     try {
       await makeTeamDevice.mutateAsync({ path: { uid } });
+      trackEvent("Device made a team device");
       onClose();
     } catch (err) {
       setError(apiErrorMessage(err));

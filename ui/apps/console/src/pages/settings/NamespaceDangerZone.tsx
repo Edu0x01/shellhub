@@ -18,6 +18,7 @@ import {
   useLeaveNamespace,
 } from "@/hooks/useNamespaceRequests";
 import { useAuthStore } from "@/stores/authStore";
+import { trackEvent } from "@/utils/pendo";
 
 type DeleteFailure = "bound" | "billing" | "other";
 
@@ -68,6 +69,7 @@ function DeleteDialog({
         setFailure(null);
         try {
           await deleteNs.mutateAsync(tenantId);
+          trackEvent("Namespace deleted");
         } catch (err) {
           setFailure(deleteFailure(err));
           throw new Error("The namespace was not deleted.", { cause: err });
@@ -121,6 +123,7 @@ export function LeaveDialog({
         setError("");
         try {
           await leaveNs.mutateAsync(tenantId);
+          trackEvent("Namespace left");
         } catch {
           setError("Couldn't leave the namespace.");
           throw new Error();

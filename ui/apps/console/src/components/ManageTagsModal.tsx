@@ -22,6 +22,7 @@ import {
   DEVICE_ROW_QUERIES,
 } from "@/hooks/useInvalidateQueries";
 import { useTags } from "@/hooks/useTagRequests";
+import { trackEvent } from "@/utils/pendo";
 import { tagNameProblem } from "@/utils/tagName";
 import { apiErrorFields, isSdkError } from "../api/errors";
 import { useResetOnOpen } from "../hooks/useResetOnOpen";
@@ -92,6 +93,7 @@ export default function ManageTagsModal({
     setError(null);
     try {
       await createTag.mutateAsync({ body: { name: newName.trim() } });
+      trackEvent("Tag changed", { change: "created" });
       setNewName("");
     } catch (err: unknown) {
       if (isSdkError(err) && err.status === 409) {
@@ -125,6 +127,7 @@ export default function ManageTagsModal({
         path: { name: currentName },
         body: { name: editNameTrimmed },
       });
+      trackEvent("Tag changed", { change: "renamed" });
       skipBlurRef.current = true;
       setEditName("");
       setEditingTag(null);
@@ -141,6 +144,7 @@ export default function ManageTagsModal({
     setDeleteError(null);
     try {
       await deleteTag.mutateAsync({ path: { name } });
+      trackEvent("Tag changed", { change: "deleted" });
       setDeletingTag(null);
       onTagDeleted?.(name);
     } catch (err: unknown) {

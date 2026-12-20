@@ -16,6 +16,7 @@ import { useSignOut } from "@/hooks/useSignOut";
 import { useAuthStore } from "@/stores/authStore";
 import { clientDisplayName, isolate } from "@/utils/bidi";
 import { machineLabel } from "@/utils/machine";
+import { trackEvent } from "@/utils/pendo";
 
 const MAX_NAMESPACES = 50;
 
@@ -50,7 +51,12 @@ function Decide({ id }: { id: string }) {
 
   const allow = useMutation({
     ...allowMcpConsentRequestMutation(),
-    onSuccess: (decision) => window.location.assign(decision.redirect_uri),
+    onSuccess: (decision, variables) => {
+      trackEvent("Client access granted", {
+        namespace_count: variables.body?.namespaces?.length,
+      });
+      window.location.assign(decision.redirect_uri);
+    },
   });
   const deny = useMutation({
     ...denyMcpConsentRequestMutation(),

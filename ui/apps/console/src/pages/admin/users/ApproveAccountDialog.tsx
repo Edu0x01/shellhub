@@ -5,6 +5,7 @@ import { approveUserMutation } from "@/client";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import ObjectName from "@/components/common/ObjectName";
 import { useInvalidateByIds } from "@/hooks/useInvalidateQueries";
+import { trackEvent } from "@/utils/pendo";
 
 interface ApproveAccountDialogProps {
   open: boolean;
@@ -44,6 +45,7 @@ export default function ApproveAccountDialog({
         setError("");
         try {
           await approve.mutateAsync({ path: { id: user.id } });
+          trackEvent("Account approved");
           onClose();
         } catch {
           setError("Failed to approve the account. Please try again.");

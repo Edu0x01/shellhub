@@ -24,6 +24,7 @@ import {
   setPendingDeviceCode,
 } from "@/utils/navigation";
 import { parsePairingCode } from "@/utils/pairingCode";
+import { trackEvent } from "@/utils/pendo";
 import { reportSignUp } from "@/utils/tagManager";
 
 const wrongCodeMessage =
@@ -84,6 +85,10 @@ export default function ConfirmAccount() {
     try {
       const signedIn = await confirmAccount(identifier, code);
       reportSignUp("email");
+      trackEvent("Account email confirmed", {
+        from_link: fromLink,
+        pending_device: !!linkedDevice,
+      });
       if (linkedDevice) setPendingDeviceCode(linkedDevice);
       if (signedIn) {
         void navigate(landingAfterSignIn("/dashboard"), { replace: true });
