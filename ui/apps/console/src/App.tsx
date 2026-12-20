@@ -25,6 +25,7 @@ import SignUpGuard from "./components/common/SignUpGuard";
 import FirstRunGate from "./components/firstRun/FirstRunGate";
 import OnboardingSurveyGate from "./components/firstRun/OnboardingSurveyGate";
 import AuthLayout from "./components/layout/AuthLayout";
+import PendoIdentity from "./components/layout/PendoIdentity";
 import SignOutHost from "./components/layout/SignOutHost";
 import {
   ADMIN_AUTHENTICATION_PATH,
@@ -128,7 +129,8 @@ const AdminTelemetry = lazy(() => import("./pages/admin/settings/Telemetry"));
  * then setup, then authentication, then a namespace, then the layout. A page added inside a
  * guard inherits it, which is why a new route belongs in the group that matches what it needs
  * rather than at the top. The sign-out dialog sits beside them, for a sign-out started from any
- * page, signed-in or not.
+ * page, signed-in or not, and so does PendoIdentity, which names the Pendo visitor once someone
+ * signs in.
  */
 export default function App() {
   return (
@@ -371,6 +373,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <SignOutHost />
+      <PendoIdentity />
     </Suspense>
   );
 }

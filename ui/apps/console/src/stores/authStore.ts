@@ -181,6 +181,7 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
+        if (get().userId) window.pendo?.clearSession?.();
         tearDownChatwoot("logout");
         useVaultStore.getState().lock();
         const terminal = useTerminalStore.getState();

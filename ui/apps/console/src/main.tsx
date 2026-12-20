@@ -8,12 +8,15 @@ import App from "./App";
 import { ClipboardProvider } from "./components/common/ClipboardProvider";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import { loadConfig } from "./env";
+import { startPendo } from "./utils/pendo";
 import { adoptCookieChoiceFromUrl } from "./utils/tagManager";
 import "./stores/themeStore";
 import "./api/fetchInterceptors";
 import "@xterm/xterm/css/xterm.css";
 import "font-logos/assets/font-logos.css";
 import "./index.css";
+
+startPendo();
 
 void loadConfig().then(() => {
   adoptCookieChoiceFromUrl();
